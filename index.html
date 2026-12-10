@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Auto Escola Lucas Dev | Formação de Condutores e CNH</title>
+  <meta
+    name="description"
+    content="Auto Escola Lucas Dev — Projeto demonstrativo para autoescolas. Conquiste sua CNH com confiança, segurança e acompanhamento profissional nas categorias A e B."
+  />
+  <meta
+    name="keywords"
+    content="autoescola, CNH, primeira habilitação, categoria A, categoria B, aulas práticas, reciclagem"
+  />
+  <meta name="theme-color" content="#0b1e3b" />
+
+  <!-- Open Graph / Compartilhamento -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Auto Escola Lucas Dev | Sua liberdade começa com a primeira marcha!" />
+  <meta
+    property="og:description"
+    content="Conquiste sua CNH com confiança, segurança e o acompanhamento de profissionais preparados para ajudar você em cada etapa."
+  />
+  <meta property="og:locale" content="pt_BR" />
+
+  <!-- Favicon SVG embutido (fácil de substituir pelo ícone do cliente) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1e3b'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23f5b700' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23f5b700'/%3E%3Cpath d='M16 32h11M37 32h11M32 37v12' stroke='%23f5b700' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E"
+  />
+
+  <!-- Tipografia Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Folha de Estilo -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       CABEÇALHO FIXO (HEADER)
+       ===================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <!-- Logotipo e Nome (substituível por <img> se desejar) -->
+      <a href="#inicio" class="brand" aria-label="Auto Escola Lucas Dev - Ir para o início">
+        <span class="brand-mark" aria-hidden="true">
+          <!-- Ícone de Volante Estilizado -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="2.2" />
+            <path d="M3.6 10.2h6.3M14.1 10.2h6.3M12 14.2V21" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name" data-config="brand-name">Auto Escola Lucas Dev</span>
+          <span class="brand-tagline" data-config="brand-tagline">Formação de Condutores</span>
+        </span>
+      </a>
+
+      <!-- Navegação Desktop -->
+      <nav class="nav-desktop" aria-label="Navegação principal">
+        <ul class="nav-links">
+          <li><a href="#inicio" class="nav-link is-active">Início</a></li>
+          <li><a href="#sobre" class="nav-link">Sobre Nós</a></li>
+          <li><a href="#servicos" class="nav-link">Serviços</a></li>
+          <li><a href="#diferenciais" class="nav-link">Diferenciais</a></li>
+          <li><a href="#contato" class="nav-link">Contato</a></li>
+        </ul>
+
+        <a
+          href="https://wa.me/5511917499362?text=Olá!%20Gostaria%20de%20fazer%20um%20orçamento%20para%20tirar%20minha%20CNH."
+          class="btn btn--accent btn--sm"
+          data-wa-link
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.48 0 .14 5.34.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.86 11.86 0 0 0 5.77 1.47h.01c6.58 0 11.92-5.34 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42Zm-8.46 18.33h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.87 9.87 0 0 1-1.51-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.9 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+          </svg>
+          Faça seu orçamento
+        </a>
+      </nav>
+
+      <!-- Botão Hambúrguer Mobile -->
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-expanded="false"
+        aria-controls="nav-mobile"
+        aria-label="Abrir menu de navegação"
+      >
+        <svg data-icon="menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg data-icon="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="display: none;">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Menu Mobile -->
+    <nav class="nav-mobile" id="nav-mobile" aria-label="Menu móvel">
+      <a href="#inicio" class="nav-link">Início</a>
+      <a href="#sobre" class="nav-link">Sobre Nós</a>
+      <a href="#servicos" class="nav-link">Serviços</a>
+      <a href="#diferenciais" class="nav-link">Diferenciais</a>
+      <a href="#contato" class="nav-link">Contato</a>
+      <a
+        href="https://wa.me/5511917499362?text=Olá!%20Gostaria%20de%20fazer%20um%20orçamento%20para%20tirar%20minha%20CNH."
+        class="btn btn--accent"
+        data-wa-link
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Faça seu orçamento
+      </a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===================================================================
+         SEÇÃO PRINCIPAL (HERO)
+         =================================================================== -->
+    <section class="hero" id="inicio">
+      <div class="hero-bg" aria-hidden="true">
+        <img
+          src="assets/images/hero-car.jpg"
+          alt="Carro moderno de autoescola estacionado em avenida arborizada"
+          width="1600"
+          height="900"
+        />
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            Formação de Condutores • Categorias A e B
+          </div>
+
+          <h1 class="hero-title">
+            Sua liberdade começa com a <span>primeira marcha!</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Conquiste sua CNH com confiança, segurança e o acompanhamento de profissionais preparados para ajudar você em cada etapa.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#servicos" class="btn btn--accent btn--lg">
+              Quero tirar minha CNH
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+
+            <a
+              href="https://wa.me/5511917499362?text=Olá!%20Gostaria%20de%20fazer%20um%20orçamento%20para%20tirar%20minha%20CNH."
+              class="btn btn--whatsapp btn--lg"
+              data-wa-link
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.48 0 .14 5.34.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.86 11.86 0 0 0 5.77 1.47h.01c6.58 0 11.92-5.34 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42Zm-8.46 18.33h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.87 9.87 0 0 1-1.51-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.9 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+              </svg>
+              Fale conosco pelo WhatsApp
+            </a>
+          </div>
+
+          <div class="hero-highlights">
+            <div class="hero-highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <path d="M22 4 12 14.01l-3-3" />
+              </svg>
+              <span>Aulas teóricas e práticas</span>
+            </div>
+            <div class="hero-highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <path d="M22 4 12 14.01l-3-3" />
+              </svg>
+              <span>Instrutores preparados</span>
+            </div>
+            <div class="hero-highlight-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <path d="M22 4 12 14.01l-3-3" />
+              </svg>
+              <span>Atendimento ágil via WhatsApp</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SEÇÃO SOBRE NÓS
+         =================================================================== -->
+    <section class="section" id="sobre">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-media reveal">
+            <div class="about-image-frame">
+              <img
+                src="assets/images/about-instructor.jpg"
+                alt="Instrutor orientando aluno ao volante durante aula prática de direção"
+                width="1200"
+                height="900"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="about-floating-card">
+              <div class="about-floating-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <circle cx="12" cy="12" r="2.2" />
+                  <path d="M3.6 10.2h6.3M14.1 10.2h6.3M12 14.2V21" />
+                </svg>
+              </div>
+              <div>
+                <strong>Direção com Confiança</strong>
+                <span>Acompanhamento em cada etapa</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-content reveal">
+            <span class="section-eyebrow">Sobre Nós</span>
+            <h2 class="section-title">
+              Muito mais que ensinar a dirigir, preparamos você para a vida!
+            </h2>
+            <p class="about-text">
+              Na Auto Escola Lucas Dev, acreditamos que conquistar a habilitação é o primeiro passo para novas oportunidades. Nosso compromisso é oferecer uma experiência de aprendizado segura, eficiente e tranquila, preparando nossos alunos para enfrentar o trânsito com responsabilidade e confiança.
+            </p>
+
+            <div class="about-pillars">
+              <div class="about-pillar">
+                <span class="about-pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                </span>
+                <span>Ensino claro e didático desde a primeira aula</span>
+              </div>
+              <div class="about-pillar">
+                <span class="about-pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                </span>
+                <span>Orientação completa sobre documentação e etapas da CNH</span>
+              </div>
+              <div class="about-pillar">
+                <span class="about-pillar-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                </span>
+                <span>Foco total em segurança e tranquilidade ao volante</span>
+              </div>
+            </div>
+
+            <a href="#servicos" class="btn btn--accent">
+              Conhecer nossos serviços
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SEÇÃO DE SERVIÇOS
+         =================================================================== -->
+    <section class="section section--soft" id="servicos">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Nossos Serviços</span>
+          <h2 class="section-title">Soluções completas para sua habilitação</h2>
+          <p class="section-subtitle">
+            Escolha a categoria ou modalidade ideal para o seu momento e receba atendimento personalizado.
+          </p>
+          <div class="road-stripe" aria-hidden="true"></div>
+        </div>
+
+        <div class="services-grid">
+          <!-- Card 1: Primeira Habilitação -->
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <circle cx="8.5" cy="11" r="2" />
+                <path d="M6 15.5c.6-1.2 1.6-1.8 2.5-1.8s1.9.6 2.5 1.8M14 10h4M14 14h4" />
+              </svg>
+            </div>
+            <h3 class="service-title">Primeira Habilitação</h3>
+            <p class="service-description">
+              Prepare-se para conquistar sua primeira CNH.
+            </p>
+            <a
+              href="https://wa.me/5511917499362?text=Olá!%20Gostaria%20de%20fazer%20um%20orçamento%20para%20tirar%20minha%20CNH."
+              class="service-link"
+              data-wa-link
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Solicitar orçamento
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+          </article>
+
+          <!-- Card 2: Categoria A -->
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="5.5" cy="17" r="3" />
+                <circle cx="18.5" cy="17" r="3" />
+                <path d="M5.5 17h4l3-7h3.5l2.5 7M12.5 10l-1.5-3H8.5M16 10l1.5-2.5H19" />
+              </svg>
+            </div>
+            <h3 class="service-title">Categoria A</h3>
+            <p class="service-description">
+              Aprenda a pilotar motocicletas com segurança.
+            </p>
+            <a
+              href="https://wa.me/5511917499362?text=Olá!%20Gostaria%20de%20fazer%20um%20orçamento%20para%20tirar%20minha%20CNH."
+              class="service-link"
+              data-wa-link
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Solicitar orçamento
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+          </article>
+
+          <!-- Card 3: Categoria B -->
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18 10l-2.3-3.5A2 2 0 0 0 14 5.5H8.5a2 2 0 0 0-1.7 1L4.5 10l-1.5.5C2.4 10.7 2 11.3 2 12v4c0 .6.4 1 1 1h2" />
+                <circle cx="7" cy="17" r="2" />
+                <path d="M9 17h6" />
+                <circle cx="17" cy="17" r="2" />
+              </svg>
+            </div>
+            <h3 class="service-title">Categoria B</h3>
+            <p class="service-description">
+              Aprenda a dirigir carros e conquiste sua independência.
+            </p>
+            <a
+              href="https://wa.me/5511917499362?text=Olá!%20Gostaria%20de%20fazer%20um%20orçamento%20para%20tirar%20minha%20CNH."
+              class="service-link"
+              data-wa-link
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Solicitar orçamento
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+          </article>
+
+          <!-- Card 4: Adição de Categoria -->
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 8v8M8 12h8" />
+              </svg>
+            </div>
+            <h3 class="service-title">Adição de Categoria</h3>
+            <p class="service-description">
+              Amplie suas possibilidades com uma nova categoria.
+            </p>
+            <a
+              href="https://wa.me/5511917499362?text=Olá!%20Gostaria%20de%20fazer%20um%20orçamento%20para%20tirar%20minha%20CNH."
+              class="service-link"
+              data-wa-link
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Solicitar orçamento
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+          </article>
+
+          <!-- Card 5: Aulas Práticas -->
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="2.2" />
+                <path d="M3.6 10.2h6.3M14.1 10.2h6.3M12 14.2V21" />
+              </svg>
+            </div>
+            <h3 class="service-title">Aulas Práticas</h3>
+            <p class="service-description">
+              Aprimore suas habilidades ao volante.
+            </p>
+            <a
+              href="https://wa.me/5511917499362?text=Olá!%20Gostaria%20de%20fazer%20um%20orçamento%20para%20tirar%20minha%20CNH."
+              class="service-link"
+              data-wa-link
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Solicitar orçamento
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+          </article>
+
+          <!-- Card 6: Reciclagem -->
+          <article class="service-card reveal">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5" />
+                <path d="M12 7v5l3 2" />
+              </svg>
+            </div>
+            <h3 class="service-title">Reciclagem</h3>
+            <p class="service-description">
+              Atualize seus conhecimentos e sua responsabilidade no trânsito.
+            </p>
+            <a
+              href="https://wa.me/5511917499362?text=Olá!%20Gostaria%20de%20fazer%20um%20orçamento%20para%20tirar%20minha%20CNH."
+              class="service-link"
+              data-wa-link
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Solicitar orçamento
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SEÇÃO DE DIFERENCIAIS
+         =================================================================== -->
+    <section class="section" id="diferenciais">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Diferenciais</span>
+          <h2 class="section-title">Por que escolher nossa autoescola?</h2>
+          <p class="section-subtitle">
+            Estrutura pensada para oferecer tranquilidade, organização e preparo real para o trânsito.
+          </p>
+          <div class="road-stripe" aria-hidden="true"></div>
+        </div>
+
+        <div class="differentials-grid">
+          <div class="differential-card reveal">
+            <div class="differential-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" />
+                <path d="m17 11 1.5 1.5L21 10" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="differential-title">Instrutores qualificados</h3>
+              <p class="differential-text">
+                Profissionais preparados para ensinar com paciência, clareza e didática.
+              </p>
+            </div>
+          </div>
+
+          <div class="differential-card reveal">
+            <div class="differential-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="differential-title">Atendimento personalizado</h3>
+              <p class="differential-text">
+                Suporte próximo e transparente para tirar dúvidas em cada fase do processo.
+              </p>
+            </div>
+          </div>
+
+          <div class="differential-card reveal">
+            <div class="differential-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="differential-title">Aulas práticas com acompanhamento</h3>
+              <p class="differential-text">
+                Evolução progressiva ao volante com atenção constante ao desempenho do aluno.
+              </p>
+            </div>
+          </div>
+
+          <div class="differential-card reveal">
+            <div class="differential-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L4 6v6c0 5.5 3.4 10.6 8 12 4.6-1.4 8-6.5 8-12V6l-8-4z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="differential-title">Compromisso com a segurança</h3>
+              <p class="differential-text">
+                Formação voltada à direção defensiva, postura responsável e respeito às leis.
+              </p>
+            </div>
+          </div>
+
+          <div class="differential-card reveal">
+            <div class="differential-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3.5 2" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="differential-title">Flexibilidade de atendimento</h3>
+              <p class="differential-text">
+                Organização pensada para conciliar seus horários com a rotina de estudos e trabalho.
+              </p>
+            </div>
+          </div>
+
+          <div class="differential-card reveal">
+            <div class="differential-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="differential-title">Foco na preparação dos alunos</h3>
+              <p class="differential-text">
+                Treinamento direcionado para que você chegue seguro aos exames e ao trânsito real.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SEÇÃO DE CHAMADA PARA AÇÃO (CTA / ORÇAMENTO)
+         =================================================================== -->
+    <section class="section section--dark cta-section" id="orcamento">
+      <div class="container">
+        <div class="cta-box reveal">
+          <div class="cta-pill">
+            Atendimento rápido pelo WhatsApp
+          </div>
+          <h2 class="cta-title">Está pronto para conquistar sua CNH?</h2>
+          <p class="cta-text">
+            Não deixe seu sonho para depois! Entre em contato agora mesmo e solicite seu orçamento.
+          </p>
+
+          <a
+            href="https://wa.me/5511917499362?text=Olá!%20Gostaria%20de%20fazer%20um%20orçamento%20para%20tirar%20minha%20CNH."
+            class="btn btn--accent btn--lg"
+            data-wa-link
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.48 0 .14 5.34.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.86 11.86 0 0 0 5.77 1.47h.01c6.58 0 11.92-5.34 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42Zm-8.46 18.33h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.87 9.87 0 0 1-1.51-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.9 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+            </svg>
+            CLIQUE AQUI E FAÇA SEU ORÇAMENTO
+          </a>
+
+          <p class="cta-phone-note">
+            WhatsApp oficial de atendimento: <strong data-config="phone">(11) 91749-9362</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SEÇÃO DE DEPOIMENTOS (CONTEÚDO DEMONSTRATIVO EDITÁVEL)
+         =================================================================== -->
+    <section class="section section--soft" id="depoimentos">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Depoimentos</span>
+          <h2 class="section-title">Experiências que geram confiança</h2>
+          <p class="section-subtitle">
+            Veja como os depoimentos de alunos fortalecem a credibilidade da sua autoescola na página.
+          </p>
+          <div class="demo-badge-note">
+            Conteúdo fictício demonstrativo • Facilmente editável em script.js
+          </div>
+        </div>
+
+        <!-- Os cards abaixo são renderizados dinamicamente por script.js a partir de SITE_CONFIG,
+             com fallback estático caso o JavaScript esteja desabilitado. -->
+        <div class="testimonials-grid" id="testimonials-grid">
+          <article class="testimonial-card reveal">
+            <div>
+              <div class="testimonial-stars" aria-label="Avaliação demonstrativa de 5 estrelas">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <p class="testimonial-quote">
+                "Atendimento atencioso desde o primeiro contato pelo WhatsApp. As aulas práticas me deram muita segurança para dirigir com tranquilidade."
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div class="testimonial-author-info">
+                <div class="testimonial-avatar" aria-hidden="true">MS</div>
+                <div>
+                  <div class="testimonial-name">Mariana Silva</div>
+                  <div class="testimonial-role">Primeira Habilitação • Cat. B</div>
+                </div>
+              </div>
+              <span class="testimonial-demo-tag">Exemplo</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal">
+            <div>
+              <div class="testimonial-stars" aria-label="Avaliação demonstrativa de 5 estrelas">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <p class="testimonial-quote">
+                "Instrutores pacientes e didáticos. Cada etapa do processo foi explicada com clareza, o que tornou tudo mais leve e organizado."
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div class="testimonial-author-info">
+                <div class="testimonial-avatar" aria-hidden="true">RO</div>
+                <div>
+                  <div class="testimonial-name">Rafael Oliveira</div>
+                  <div class="testimonial-role">Habilitação • Cat. A e B</div>
+                </div>
+              </div>
+              <span class="testimonial-demo-tag">Exemplo</span>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal">
+            <div>
+              <div class="testimonial-stars" aria-label="Avaliação demonstrativa de 5 estrelas">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              </div>
+              <p class="testimonial-quote">
+                "Eu tinha receio de pegar o trânsito sozinha, mas o acompanhamento personalizado fez toda a diferença para eu ganhar confiança ao volante."
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div class="testimonial-author-info">
+                <div class="testimonial-avatar" aria-hidden="true">CS</div>
+                <div>
+                  <div class="testimonial-name">Camila Santos</div>
+                  <div class="testimonial-role">Aulas Práticas</div>
+                </div>
+              </div>
+              <span class="testimonial-demo-tag">Exemplo</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SEÇÃO DE CONTATO
+         =================================================================== -->
+    <section class="contact-strip" id="contato">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div>
+            <span class="section-eyebrow">Contato</span>
+            <h2>Fale diretamente com nossa equipe</h2>
+            <p>
+              Tire suas dúvidas sobre valores, documentos e etapas da habilitação com atendimento rápido pelo WhatsApp.
+            </p>
+
+            <div class="contact-details-list">
+              <div class="contact-detail-item">
+                <span class="contact-detail-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </span>
+                <span><strong>WhatsApp:</strong> <span data-config="phone">(11) 91749-9362</span></span>
+              </div>
+
+              <div class="contact-detail-item">
+                <span class="contact-detail-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </span>
+                <span><strong>E-mail:</strong> <a href="mailto:correa.lucasdeveloper@gmail.com" data-config="email">correa.lucasdeveloper@gmail.com</a></span>
+              </div>
+
+              <div class="contact-detail-item">
+                <span class="contact-detail-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </span>
+                <span><strong>Endereço:</strong> <span data-config="address">Seu endereço by LucasDev</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-action-box">
+            <h3>Solicite seu orçamento agora</h3>
+            <p>Clique no botão abaixo para iniciar seu atendimento com mensagem automática no WhatsApp.</p>
+            <a
+              href="https://wa.me/5511917499362?text=Olá!%20Gostaria%20de%20fazer%20um%20orçamento%20para%20tirar%20minha%20CNH."
+              class="btn btn--whatsapp btn--lg"
+              data-wa-link
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.48 0 .14 5.34.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.86 11.86 0 0 0 5.77 1.47h.01c6.58 0 11.92-5.34 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42Zm-8.46 18.33h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.87 9.87 0 0 1-1.51-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.9 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+              </svg>
+              Chamar no WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       RODAPÉ (FOOTER)
+       =================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#inicio" class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="2.2" />
+                <path d="M3.6 10.2h6.3M14.1 10.2h6.3M12 14.2V21" />
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name" data-config="brand-name">Auto Escola Lucas Dev</span>
+              <span class="brand-tagline" data-config="brand-tagline">Formação de Condutores</span>
+            </span>
+          </a>
+          <p class="footer-description" data-config="brand-description">
+            Projeto demonstrativo criado para apresentar uma experiência digital moderna, confiável e orientada à conversão de novos alunos para autoescolas.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Links Rápidos</h3>
+          <ul class="footer-links">
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#sobre">Sobre Nós</a></li>
+            <li><a href="#servicos">Serviços</a></li>
+            <li><a href="#diferenciais">Diferenciais</a></li>
+            <li><a href="#depoimentos">Depoimentos</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Contato</h3>
+          <div class="footer-contact-list">
+            <div class="footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span data-config="phone">(11) 91749-9362</span>
+            </div>
+            <div class="footer-contact-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3.5 2" />
+              </svg>
+              <span data-config="hours">Horário de atendimento (campo editável)</span>
+            </div>
+          </div>
+
+          <a
+            href="https://wa.me/5511917499362?text=Olá!%20Gostaria%20de%20fazer%20um%20orçamento%20para%20tirar%20minha%20CNH."
+            class="btn btn--whatsapp btn--sm"
+            data-wa-link
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.48 0 .14 5.34.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.86 11.86 0 0 0 5.77 1.47h.01c6.58 0 11.92-5.34 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42Zm-8.46 18.33h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.87 9.87 0 0 1-1.51-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.9 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+            </svg>
+            Falar no WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>
+          &copy; <span id="current-year">2026</span> <span data-config="brand-name">Auto Escola Lucas Dev</span>. Todos os direitos reservados.
+        </p>
+        <p>Modelo demonstrativo personalizável para autoescolas.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================
+       BOTÃO FLUTUANTE DE WHATSAPP
+       =================================================================== -->
+  <div class="whatsapp-float">
+    <span class="whatsapp-float-tooltip">Faça seu orçamento pelo WhatsApp</span>
+    <a
+      href="https://wa.me/5511917499362?text=Olá!%20Gostaria%20de%20fazer%20um%20orçamento%20para%20tirar%20minha%20CNH."
+      class="whatsapp-float-btn"
+      data-wa-link
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Falar pelo WhatsApp com a Auto Escola Lucas Dev"
+    >
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.48 0 .14 5.34.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.86 11.86 0 0 0 5.77 1.47h.01c6.58 0 11.92-5.34 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42Zm-8.46 18.33h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.87 9.87 0 0 1-1.51-5.27c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.9 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- Script Principal (Vanilla JS) -->
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+/* ==========================================================================
+   DESIGN TOKENS & PERSONALIZAÇÃO DE MARCA — AUTO ESCOLA LUCAS DEV
+   ========================================================================== */
+
+:root {
+  /* Cores Principais da Marca */
+  --color-primary: #0b1e3b;        /* Azul-escuro institucional */
+  --color-primary-dark: #061226;   /* Azul-marinho profundo (Hero / CTA / Footer) */
+  --color-primary-light: #163561;  /* Azul médio para gradientes e hover */
+  --color-accent: #f5b700;         /* Amarelo destaque (botões e detalhes) */
+  --color-accent-hover: #ffc929;   /* Amarelo mais claro para hover */
+  --color-accent-soft: rgba(245, 183, 0, 0.14);
+  --color-accent-text: #061226;    /* Texto escuro de alto contraste sobre amarelo */
+
+  /* Cores Neutras e Superfícies */
+  --color-white: #ffffff;
+  --color-bg: #ffffff;
+  --color-bg-soft: #f4f7fb;
+  --color-bg-muted: #eaf0f7;
+  --color-surface: #ffffff;
+  --color-border: #dce4ef;
+  --color-border-dark: rgba(255, 255, 255, 0.14);
+
+  /* Tipografia */
+  --color-text: #182436;
+  --color-text-muted: #4b5c74;
+  --color-text-light: #e2e8f0;
+  --color-text-light-muted: #a9bbd4;
+
+  /* WhatsApp */
+  --color-whatsapp: #25d366;
+  --color-whatsapp-hover: #1ebe5b;
+
+  /* Fontes */
+  --font-display: 'Outfit', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Espaçamentos e Layout */
+  --container-max: 1200px;
+  --container-padding: 1.25rem;
+  --header-height: 80px;
+  --section-py: clamp(4.25rem, 7vw, 6.25rem);
+
+  /* Bordas e Sombras */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+
+  --shadow-sm: 0 4px 14px rgba(6, 18, 38, 0.06);
+  --shadow-md: 0 12px 32px rgba(6, 18, 38, 0.10);
+  --shadow-lg: 0 22px 48px rgba(6, 18, 38, 0.16);
+  --shadow-accent: 0 10px 26px rgba(245, 183, 0, 0.30);
+
+  /* Transições */
+  --transition-fast: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-base: 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
